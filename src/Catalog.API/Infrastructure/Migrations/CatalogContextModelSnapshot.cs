@@ -3,9 +3,9 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using eShop.Catalog.API.Infrastructure;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using Pgvector;
+using eShop.Catalog.API.Infrastructure;
 
 #nullable disable
 
@@ -18,7 +18,7 @@ namespace eShop.Catalog.API.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0-rtm.23512.13")
+                .HasAnnotation("ProductVersion", "10.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
@@ -85,6 +85,10 @@ namespace eShop.Catalog.API.Infrastructure.Migrations
                     b.Property<int>("RestockThreshold")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("SellerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("seller_id");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CatalogBrandId");
@@ -92,6 +96,8 @@ namespace eShop.Catalog.API.Infrastructure.Migrations
                     b.HasIndex("CatalogTypeId");
 
                     b.HasIndex("Name");
+
+                    b.HasIndex("SellerId");
 
                     b.ToTable("Catalog", (string)null);
                 });
